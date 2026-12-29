@@ -1,31 +1,34 @@
 # PitchMatch
 
-A full-stack marketplace connecting sports venue owners with players. Venue owners can list open hours and fill empty slots, while players can browse nearby games, join, and pay directly through an internal wallet system.
+מערכת Full-Stack שמחברת בין בעלי מגרשי ספורט לבין שחקנים.
+בעלי מגרשים יכולים לפרסם שעות פנויות ולמלא אותן, ושחקנים יכולים לחפש משחקים באזור שלהם, להצטרף ולשלם ישירות דרך הארנק הפנימי באתר.
 
-## Features
+## מה יש במערכת
 
-**Role-Based Access Control (RBAC)**
-- **Player (`player`):** Search games by city, time, and skill level, join matches using their personal wallet, enter an automatic waitlist when full, and track their ELO rating over time.
-- **Venue Owner (`venue_owner`):** Manage venues, publish available match slots, track signups, and monitor net revenue after platform fees.
-- **Admin (`admin`):** Approve new venues, configure the platform commission rate, and view revenue and analytics charts (`Recharts`).
+**סוגי משתמשים והרשאות (RBAC):**
+- **שחקן (`player`):** מחפש משחקים לפי עיר, שעה ורמה, מצטרף למשחק דרך הארנק האישי, נכנס לרשימת המתנה אם המשחק מלא, וצובר דירוג ELO לאורך זמן.
+- **בעל מגרש (`venue_owner`):** מנהל את המגרשים שלו, פותח מועדי משחקים (Slots), עוקב אחרי כמות הנרשמים ורואה כמה כסף נכנס לו נטו אחרי עמלה.
+- **מנהל מערכת (`admin`):** מאשר מגרשים חדשים, קובע את אחוז העמלה של הפלטפורמה ורואה את הנתונים והרווחים בגרפים (`Recharts`).
 
-**Wallets & Payments**
-- When a match is completed, funds are automatically split between the venue owner's payout and the platform fee.
-- Balance updates use atomic MongoDB operations (`$inc`) to prevent race conditions and negative balances.
-- Each match has a minimum player threshold (`minPlayers`). If it is not met in time, the match cancels automatically and all players are refunded.
+**ארנקים ותשלומים:**
+- בכל סגירת משחק, הסכום מתחלק אוטומטית בין בעל המגרש לבין עמלת הפלטפורמה.
+- כל העדכונים הכספיים מבוצעים בצורה אטומית ב-MongoDB (`$inc`) כדי למנוע התנגשויות (Race Conditions) ומינוס ביתרה.
+- לכל משחק יש מינימום שחקנים (`minPlayers`). אם לא הגיעו מספיק שחקנים בזמן, המשחק מתבטל והכסף חוזר לכולם אוטומטית.
 
-**Security**
-- Stateless authentication and authorization using JWT.
-- One-way password hashing with Bcrypt.
+**אבטחה:**
+- התחברות והרשאות מבוססות JWT (ללא שמירת Session בשרת).
+- סיסמאות מוצפנות בהצפנה חד-כיוונית עם Bcrypt.
 
-## Tech Stack
-- **Frontend:** React, Vite, CSS3, Recharts, SweetAlert2
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas, Mongoose
-- **Auth & Config:** JWT, Bcryptjs, Dotenv
+## טכנולוגיות
+- **צד לקוח (Frontend):** React, Vite, CSS3, Recharts, SweetAlert2
+- **צד שרת (Backend):** Node.js, Express.js
+- **בסיס נתונים (Database):** MongoDB Atlas, Mongoose
+- **אבטחה וכלים:** JWT, Bcryptjs, Dotenv
 
-## Local Setup
-1. שכפול הפרויקט:
+## הרצה מקומית
+
+1. שכפול הפרויקט מהגיט:
+
 
 ```bash
 git clone https://github.com/smSacerdoti/pitchmatch.git
