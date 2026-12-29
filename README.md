@@ -24,7 +24,7 @@
 
 1. שכפול הפרויקט:
 
-   ```bash
+```bash
 git clone https://github.com/smSacerdoti/pitchmatch.git
 cd pitchmatch
 ```
