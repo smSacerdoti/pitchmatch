@@ -1,27 +1,30 @@
-# ⚽ PitchMatch — Sports Venue Marketplace & Matchmaking
+# PitchMatch
 
-פלטפורמת **Full-Stack Marketplace** דו-צדדית המחברת בין **בעלי מגרשי ספורט** (הרוצים למלא שעות פנויות) לבין **שחקנים** (הרוצים להצטרף למשחקים פתוחים בקרבתם), עם מערכת ארנקים פנימית, חישוב עמלות אוטומטי וחלוקת כוחות חכמה.
+A full-stack marketplace connecting sports venue owners with players. Venue owners can list open hours and fill empty slots, while players can browse nearby games, join, and pay directly through an internal wallet system.
 
-## 🚀 תכונות עיקריות (Core Features)
-* **מערכת הרשאות רב-תפקידית (RBAC):**
-  * **שחקן (`player`):** חיפוש משחקים לפי עיר/רמה/שעה, הצטרפות ותשלום מארנק אישי, רשימת המתנה אוטומטית ודירוג ELO אישי.
-  * **בעל מגרש (`venue_owner`):** ניהול מגרשים, פתיחת סלוטים למשחקים, מעקב נרשמים ודשבורד הכנסות נטו (לאחר עמלה).
-  * **מנהל פלטפורמה (`admin`):** אישור מגרשים, הגדרת אחוז עמלה דינמי, ודשבורד אנליטיקה ורווחים (`Recharts`).
-* **לוגיקה פיננסית ואבטחה (Atomic Transactions):**
-  * תשלום מפוצל אוטומטי (סכום נטו לבעל המגרש + עמלה לפלטפורמה).
-  * מניעת התנגשויות (Race Conditions) ומינוס ביתרה באמצעות עדכונים אטומיים ב-MongoDB (`$inc`).
-  * מנגנון סף מינימום שחקנים (`minPlayers`) והחזר כספי אוטומטי במקרה של ביטול משחק.
-* **אבטחה ואימות:**
-  * אימות מבוסס **JWT (Stateless Auth)** והצפנת סיסמאות חד-כיוונית עם **Bcrypt**.
+## Features
 
-## 🛠 טכנולוגיות (Tech Stack)
-* **Frontend:** React, Vite, CSS3, Recharts, SweetAlert2
-* **Backend:** Node.js, Express.js
-* **Database:** MongoDB Atlas (Mongoose)
-* **Auth & Security:** JSON Web Tokens (JWT), Bcryptjs, Dotenv
+**Role-Based Access Control (RBAC)**
+- **Player (`player`):** Search games by city, time, and skill level, join matches using their personal wallet, enter an automatic waitlist when full, and track their ELO rating over time.
+- **Venue Owner (`venue_owner`):** Manage venues, publish available match slots, track signups, and monitor net revenue after platform fees.
+- **Admin (`admin`):** Approve new venues, configure the platform commission rate, and view revenue and analytics charts (`Recharts`).
 
-## ⚙️ הרצה מקומית (Local Setup)
+**Wallets & Payments**
+- When a match is completed, funds are automatically split between the venue owner's payout and the platform fee.
+- Balance updates use atomic MongoDB operations (`$inc`) to prevent race conditions and negative balances.
+- Each match has a minimum player threshold (`minPlayers`). If it is not met in time, the match cancels automatically and all players are refunded.
 
+**Security**
+- Stateless authentication and authorization using JWT.
+- One-way password hashing with Bcrypt.
+
+## Tech Stack
+- **Frontend:** React, Vite, CSS3, Recharts, SweetAlert2
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas, Mongoose
+- **Auth & Config:** JWT, Bcryptjs, Dotenv
+
+## Local Setup
 1. שכפול הפרויקט:
 
 ```bash
