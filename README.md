@@ -23,6 +23,7 @@
 ## ⚙️ הרצה מקומית (Local Setup)
 
 1. שכפול הפרויקט:
+
    ```bash
 git clone https://github.com/smSacerdoti/pitchmatch.git
 cd pitchmatch
